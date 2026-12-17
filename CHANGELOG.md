@@ -6,6 +6,23 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [0.1.0-preview.2.0.0] — 2026-12-17
+
+### Added
+
+- **`DiagramSeries.Color`** — `IString` property holding the series color
+  as a hex string in `#RRGGBB` form, implementing the `Color` member of
+  `IDiagramSeries`. The value is stored as given, with no format
+  validation.
+
+### Changed
+
+- **Breaking:** the `DiagramSeries` constructor takes a third, required
+  `color` argument — `DiagramSeries(label, source, color)`. The
+  two-argument constructor is removed; callers must pass a color.
+- Dependency on `Pure.Diagram.Model.Abstractions` bumped to
+  `0.1.0-preview.2.0.0`.
+
 ## [0.1.0-preview.1.2.0] — 2026-11-11
 
 ### Added
