@@ -16,7 +16,7 @@ Concrete implementations of the diagram domain model for the **Pure** ecosystem 
 | Type | Implements | Description |
 |------|-----------|-------------|
 | `Diagram` | `IDiagram` | Root diagram record — holds title, description, type, and a series collection |
-| `DiagramSeries` | `IDiagramSeries` | A data series with a label and source column binding |
+| `DiagramSeries` | `IDiagramSeries` | A data series with a label, source column binding, and color |
 | `DiagramType` | `IDiagramType` | Named diagram type with an arbitrary name |
 | `PieDiagramType` | `IDiagramType` | Predefined `pie` diagram type |
 | `DonutDiagramType` | `IDiagramType` | Predefined `donut` diagram type |
@@ -37,6 +37,19 @@ The predefined diagram types are parameterless records with a fixed lowercase `N
 | `RoseDiagramType` | `rose` | Nightingale rose — segment radius proportional to the value |
 | `FunnelDiagramType` | `funnel` | Funnel |
 | `TreemapDiagramType` | `treemap` | Flat treemap |
+
+### Diagram series
+
+`DiagramSeries` takes its members as constructor arguments, in order: `label`, `source`, `color`.
+`Color` holds a hex color string in `#RRGGBB` form (for example `#1F77B4`). The record stores the value as given and does no format validation.
+
+```csharp
+IDiagramSeries series = new DiagramSeries(
+    new String("Revenue"),
+    new String("revenue"),
+    new String("#1F77B4")
+);
+```
 
 ## Design Principles
 

@@ -16,8 +16,16 @@ public sealed record DiagramTests
             new RandomString(),
             new DiagramType(new RandomString()),
             [
-                new DiagramSeries(new RandomString(), new RandomString()),
-                new DiagramSeries(new RandomString(), new RandomString()),
+                new DiagramSeries(
+                    new RandomString(),
+                    new RandomString(),
+                    new RandomString()
+                ),
+                new DiagramSeries(
+                    new RandomString(),
+                    new RandomString(),
+                    new RandomString()
+                ),
             ]
         );
 
@@ -34,8 +42,16 @@ public sealed record DiagramTests
             description,
             new DiagramType(new RandomString()),
             [
-                new DiagramSeries(new RandomString(), new RandomString()),
-                new DiagramSeries(new RandomString(), new RandomString()),
+                new DiagramSeries(
+                    new RandomString(),
+                    new RandomString(),
+                    new RandomString()
+                ),
+                new DiagramSeries(
+                    new RandomString(),
+                    new RandomString(),
+                    new RandomString()
+                ),
             ]
         );
 
@@ -52,8 +68,16 @@ public sealed record DiagramTests
             new RandomString(),
             type,
             [
-                new DiagramSeries(new RandomString(), new RandomString()),
-                new DiagramSeries(new RandomString(), new RandomString()),
+                new DiagramSeries(
+                    new RandomString(),
+                    new RandomString(),
+                    new RandomString()
+                ),
+                new DiagramSeries(
+                    new RandomString(),
+                    new RandomString(),
+                    new RandomString()
+                ),
             ]
         );
 
@@ -65,8 +89,8 @@ public sealed record DiagramTests
     {
         IEnumerable<IDiagramSeries> series =
         [
-            new DiagramSeries(new RandomString(), new RandomString()),
-            new DiagramSeries(new RandomString(), new RandomString()),
+            new DiagramSeries(new RandomString(), new RandomString(), new RandomString()),
+            new DiagramSeries(new RandomString(), new RandomString(), new RandomString()),
         ];
 
         IDiagram diagram = new Diagram(

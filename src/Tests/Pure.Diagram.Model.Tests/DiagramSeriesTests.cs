@@ -11,7 +11,11 @@ public sealed record DiagramSeriesTests
     {
         IString label = new RandomString();
 
-        IDiagramSeries series = new DiagramSeries(label, new RandomString());
+        IDiagramSeries series = new DiagramSeries(
+            label,
+            new RandomString(),
+            new RandomString()
+        );
 
         Assert.Equal(label.TextValue, series.Label.TextValue);
     }
@@ -21,8 +25,26 @@ public sealed record DiagramSeriesTests
     {
         IString source = new RandomString();
 
-        IDiagramSeries series = new DiagramSeries(new RandomString(), source);
+        IDiagramSeries series = new DiagramSeries(
+            new RandomString(),
+            source,
+            new RandomString()
+        );
 
         Assert.Equal(source.TextValue, series.Source.TextValue);
+    }
+
+    [Fact]
+    public void InitializeColorCorrectly()
+    {
+        IString color = new RandomString();
+
+        IDiagramSeries series = new DiagramSeries(
+            new RandomString(),
+            new RandomString(),
+            color
+        );
+
+        Assert.Equal(color.TextValue, series.Color.TextValue);
     }
 }
