@@ -11,7 +11,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - **Breaking:** dependency on `Pure.Primitives` bumped from `3.8.0` to
-  `4.0.0`, whose primitives throw `NotSupportedException` from `Equals`.
+  `4.1.0`, whose primitives throw `NotSupportedException` from `Equals`.
   The records here compare their members, so comparing two different
   instances of the same record type that hold these primitives now throws
   too, even when both share the same members. Previously the result was
