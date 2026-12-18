@@ -56,6 +56,7 @@ IDiagramSeries series = new DiagramSeries(
 - **Immutable** — all properties are init-only; values are set once in the constructor and never changed.
 - **Composable** — `Diagram` aggregates `IDiagramType` and `IEnumerable<IDiagramSeries>`, all of which are abstractions.
 - **AOT-compatible** — sealed records with no reflection or dynamic dispatch.
+- **No structural equality** — `Pure.Primitives` throw `NotSupportedException` from `Equals`, `GetHashCode` and `ToString`, so a record holding them throws as well when it is hashed, printed or compared with another instance of its type. Compare the underlying values instead, e.g. `a.Name.TextValue == b.Name.TextValue`.
 
 ## Dependencies
 
