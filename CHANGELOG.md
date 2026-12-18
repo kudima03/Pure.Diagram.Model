@@ -6,6 +6,26 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** dependency on `Pure.Primitives` bumped from `3.8.0` to
+  `4.0.0`, whose primitives throw `NotSupportedException` from `Equals`.
+  The records here compare their members, so comparing two different
+  instances of the same record type that hold these primitives now throws
+  too, even when both share the same members. Previously the result was
+  `true` only for shared members and `false` for equal values held in
+  different primitives. This affects:
+  - `Equals`, `==` and `!=` on `Diagram`, `DiagramSeries` and `DiagramType`,
+    and on every predefined diagram type, whose `Name` is such a primitive:
+    compare the underlying values instead, e.g.
+    `a.Name.TextValue == b.Name.TextValue`.
+  - APIs that call `Equals` internally, such as `List<T>.Contains`.
+
+  Comparing an instance with itself, with `null` or with another record type
+  still works. `GetHashCode` and `ToString` already threw and are unchanged.
+
 ## [0.1.0-preview.2.0.0] — 2026-12-17
 
 ### Added
